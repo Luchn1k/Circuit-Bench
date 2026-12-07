@@ -1,0 +1,2557 @@
+{
+  "_about": "Seed data for the specs database. Edit freely, or edit specs in the app (those edits are stored in the database and win over this file). pin_matrix = any GPIO can be routed to I2C/UART/SPI. Pin keys can be exact names, comma lists or globs (D*); later keys add to earlier ones. Roles: power_in, power_out, ground, gpio, input, output, analog_in, analog_out, i2c_sda, i2c_scl, spi_*, uart_tx, uart_rx, open_drain, passive, led_a, led_k, coil, contact, nc, reset, enable, ref. Voltages in V, currents in mA.",
+  "version": 1,
+  "parts": {
+    "arduino-uno": {
+      "name": "Arduino Uno R3",
+      "kind": "board",
+      "logic_v": 5,
+      "io_max_v": 5.5,
+      "io_max_ma": 20,
+      "source": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "verified": true,
+      "notes": "ATmega328P. 20 mA per I/O pin recommended (40 mA absolute max). 3.3 V pin 50 mA.",
+      "pins": {
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13": {
+          "role": "gpio"
+        },
+        "3,5,6,9,10,11": {
+          "funcs": [
+            "pwm"
+          ]
+        },
+        "2,3": {
+          "funcs": [
+            "int"
+          ]
+        },
+        "0": {
+          "funcs": [
+            "uart_rx"
+          ],
+          "note": "Shared with the USB serial chip: parts wired here can block uploads."
+        },
+        "1": {
+          "funcs": [
+            "uart_tx"
+          ],
+          "note": "Shared with the USB serial chip: parts wired here can block uploads."
+        },
+        "10": {
+          "funcs": [
+            "spi_cs"
+          ]
+        },
+        "11": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "12": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "13": {
+          "funcs": [
+            "spi_sck"
+          ],
+          "note": "Also drives the onboard LED (L)."
+        },
+        "A0,A1,A2,A3,A4,A5": {
+          "role": "gpio",
+          "funcs": [
+            "adc"
+          ]
+        },
+        "A4": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "A5": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "max_ma": 500,
+          "note": "USB 5 V (500 mA polyfuse) or the onboard regulator when powered from VIN/jack."
+        },
+        "3.3V": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 50
+        },
+        "VIN": {
+          "role": "power_in",
+          "vmin": 7,
+          "vmax": 12,
+          "required": false,
+          "note": "7–12 V recommended (6–20 V limits). Leave empty when powered over USB."
+        },
+        "IOREF": {
+          "role": "ref"
+        },
+        "AREF": {
+          "role": "ref"
+        },
+        "RESET": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "arduino-nano": {
+      "name": "Arduino Nano (ATmega328P)",
+      "kind": "board",
+      "logic_v": 5,
+      "io_max_v": 5.5,
+      "io_max_ma": 20,
+      "source": "https://docs.arduino.cc/hardware/nano/",
+      "verified": true,
+      "notes": "Same chip as the Uno. A6 and A7 are analog inputs only.",
+      "pins": {
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13": {
+          "role": "gpio"
+        },
+        "3,5,6,9,10,11": {
+          "funcs": [
+            "pwm"
+          ]
+        },
+        "2,3": {
+          "funcs": [
+            "int"
+          ]
+        },
+        "0": {
+          "funcs": [
+            "uart_rx"
+          ],
+          "note": "Shared with the USB serial chip."
+        },
+        "1": {
+          "funcs": [
+            "uart_tx"
+          ],
+          "note": "Shared with the USB serial chip."
+        },
+        "10": {
+          "funcs": [
+            "spi_cs"
+          ]
+        },
+        "11": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "12": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "13": {
+          "funcs": [
+            "spi_sck"
+          ],
+          "note": "Also drives the onboard LED."
+        },
+        "A0,A1,A2,A3,A4,A5": {
+          "role": "gpio",
+          "funcs": [
+            "adc"
+          ]
+        },
+        "A6,A7": {
+          "role": "analog_in",
+          "input_only": true,
+          "funcs": [
+            "adc"
+          ],
+          "note": "Analog input only: no digital I/O, no pull-up."
+        },
+        "A4": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "A5": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "max_ma": 500,
+          "note": "USB 5 V, or the onboard regulator when powered from VIN."
+        },
+        "3.3V": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 50,
+          "verified": false,
+          "note": "Comes from the USB-serial chip on most Nanos; keep the load small."
+        },
+        "VIN": {
+          "role": "power_in",
+          "vmin": 7,
+          "vmax": 12,
+          "required": false
+        },
+        "AREF": {
+          "role": "ref"
+        },
+        "RESET": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "arduino-mega": {
+      "name": "Arduino Mega 2560",
+      "kind": "board",
+      "logic_v": 5,
+      "io_max_v": 5.5,
+      "io_max_ma": 20,
+      "source": "https://docs.arduino.cc/hardware/mega-2560/",
+      "verified": true,
+      "pins": {
+        "*": {
+          "role": "gpio"
+        },
+        "2,3,4,5,6,7,8,9,10,11,12,13,44,45,46": {
+          "funcs": [
+            "pwm"
+          ]
+        },
+        "2,3,18,19,20,21": {
+          "funcs": [
+            "int"
+          ]
+        },
+        "0": {
+          "funcs": [
+            "uart_rx"
+          ],
+          "note": "Serial (USB). Parts here can block uploads."
+        },
+        "1": {
+          "funcs": [
+            "uart_tx"
+          ],
+          "note": "Serial (USB). Parts here can block uploads."
+        },
+        "19": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "18": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "17": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "16": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "15": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "14": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "20,SDA": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "21,SCL": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "50": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "51": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "52": {
+          "funcs": [
+            "spi_sck"
+          ]
+        },
+        "53": {
+          "funcs": [
+            "spi_cs"
+          ]
+        },
+        "A[0-9]*": {
+          "funcs": [
+            "adc"
+          ]
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "max_ma": 500
+        },
+        "3.3V": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 50
+        },
+        "VIN": {
+          "role": "power_in",
+          "vmin": 7,
+          "vmax": 12,
+          "required": false
+        },
+        "IOREF": {
+          "role": "ref"
+        },
+        "AREF": {
+          "role": "ref"
+        },
+        "RESET": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "esp32-devkit-v1": {
+      "name": "ESP32 DevKit v1 (ESP32-WROOM-32)",
+      "kind": "board",
+      "logic_v": 3.3,
+      "io_max_v": 3.6,
+      "io_max_ma": 40,
+      "pin_matrix": true,
+      "source": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+      "verified": true,
+      "notes": "3.3 V I/O, not 5 V tolerant. ADC2 pins can't read while Wi-Fi is on. Default I2C: SDA D21, SCL D22.",
+      "pins": {
+        "D*,RX0,TX0,RX2,TX2": {
+          "role": "gpio"
+        },
+        "D2,D4,D12,D13,D14,D15,D25,D26,D27": {
+          "funcs": [
+            "adc"
+          ],
+          "note": "ADC2: no analog reads while Wi-Fi is on."
+        },
+        "D32,D33": {
+          "funcs": [
+            "adc"
+          ]
+        },
+        "D34,D35,VP,VN": {
+          "role": "gpio",
+          "input_only": true,
+          "funcs": [
+            "adc"
+          ],
+          "note": "Input only (GPIO34–39): can't drive outputs, no internal pull-ups."
+        },
+        "D25,D26": {
+          "funcs": [
+            "dac"
+          ]
+        },
+        "D21": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "D22": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "D23": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "D19": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "D18": {
+          "funcs": [
+            "spi_sck"
+          ]
+        },
+        "RX0": {
+          "funcs": [
+            "uart_rx"
+          ],
+          "note": "UART0 / USB serial (GPIO3)."
+        },
+        "TX0": {
+          "funcs": [
+            "uart_tx"
+          ],
+          "note": "UART0 / USB serial (GPIO1)."
+        },
+        "RX2": {
+          "funcs": [
+            "uart_rx"
+          ],
+          "note": "UART2 (GPIO16)."
+        },
+        "TX2": {
+          "funcs": [
+            "uart_tx"
+          ],
+          "note": "UART2 (GPIO17)."
+        },
+        "D2": {
+          "strap": "Strapping pin: must be low or floating to enter download mode. Also the onboard LED on most DevKits."
+        },
+        "D5": {
+          "funcs": [
+            "spi_cs"
+          ],
+          "strap": "Strapping pin (SDIO timing): avoid parts that pull it low at boot."
+        },
+        "D12": {
+          "strap": "Strapping pin (flash voltage): if pulled high at boot the ESP32 won't start."
+        },
+        "D15": {
+          "strap": "Strapping pin: pulling it low at boot silences the boot log."
+        },
+        "VIN": {
+          "role": "power_out",
+          "v": 5,
+          "vmin": 4.5,
+          "vmax": 12,
+          "verified": false,
+          "note": "Carries USB 5 V (through a diode). As an input feed 5 V; the AMS1117 regulator gets hot above ~9 V."
+        },
+        "3V3": {
+          "role": "power_out",
+          "v": 3.3,
+          "note": "AMS1117 output, shared with the ESP32 (Wi-Fi peaks can reach a few hundred mA)."
+        },
+        "EN": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "nano-rp2040-connect": {
+      "name": "Arduino Nano RP2040 Connect",
+      "kind": "board",
+      "logic_v": 3.3,
+      "io_max_v": 3.3,
+      "io_max_ma": 4,
+      "source": "https://docs.arduino.cc/resources/datasheets/ABX00053-datasheet.pdf",
+      "verified": true,
+      "notes": "3.3 V I/O, not 5 V tolerant. The 5V pin is disconnected unless the VUSB jumper is soldered.",
+      "pins": {
+        "D*,RX,TX,A0,A1,A2,A3,A4,A5": {
+          "role": "gpio"
+        },
+        "A0,A1,A2,A3,A4,A5": {
+          "funcs": [
+            "adc"
+          ]
+        },
+        "A4": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "A5": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "A6,A7": {
+          "role": "analog_in",
+          "input_only": true,
+          "funcs": [
+            "adc"
+          ],
+          "note": "Read through the Wi-Fi module: analog input only."
+        },
+        "RX": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "TX": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "D11": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "D12": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "D13": {
+          "funcs": [
+            "spi_sck"
+          ]
+        },
+        "D10": {
+          "funcs": [
+            "spi_cs"
+          ]
+        },
+        "3.3V": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 800,
+          "note": "800 mA including the board itself."
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "off": true,
+          "note": "Not connected by default: solder the VUSB jumper (SJ1) to get USB 5 V here."
+        },
+        "VIN": {
+          "role": "power_in",
+          "vmin": 4,
+          "vmax": 20,
+          "required": false
+        },
+        "AREF": {
+          "role": "ref"
+        },
+        "RESET": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "franzininho": {
+      "name": "Franzininho (ATtiny85)",
+      "kind": "board",
+      "logic_v": 5,
+      "io_max_v": 5.5,
+      "io_max_ma": 20,
+      "verified": false,
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf",
+      "notes": "Digispark-style board: PB3/PB4 carry USB, PB1 drives the LED, PB5 is reset.",
+      "pins": {
+        "PB*": {
+          "role": "gpio"
+        },
+        "PB0": {
+          "funcs": [
+            "pwm",
+            "i2c_sda"
+          ]
+        },
+        "PB1": {
+          "funcs": [
+            "pwm"
+          ],
+          "note": "Onboard LED."
+        },
+        "PB2": {
+          "funcs": [
+            "adc",
+            "i2c_scl",
+            "int"
+          ]
+        },
+        "PB3,PB4": {
+          "funcs": [
+            "adc"
+          ],
+          "note": "Used by USB while plugged in."
+        },
+        "PB5": {
+          "funcs": [
+            "adc"
+          ],
+          "note": "Reset pin: needs a fuse change to use as I/O."
+        },
+        "VCC": {
+          "role": "power_out",
+          "v": 5
+        },
+        "VIN": {
+          "role": "power_in",
+          "required": false
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "esp32-c3-supermini": {
+      "name": "ESP32-C3 Super Mini",
+      "kind": "board",
+      "logic_v": 3.3,
+      "io_max_v": 3.6,
+      "io_max_ma": 40,
+      "pin_matrix": true,
+      "source": "https://randomnerdtutorials.com/getting-started-esp32-c3-super-mini/",
+      "verified": true,
+      "notes": "3.3 V I/O, not 5 V tolerant. Onboard LED on GPIO8 (active low), BOOT button on GPIO9. Arduino defaults: SDA 8, SCL 9, TX 21, RX 20.",
+      "pins": {
+        "GPIO*": {
+          "role": "gpio"
+        },
+        "GPIO0,GPIO1,GPIO2,GPIO3,GPIO4": {
+          "funcs": [
+            "adc"
+          ]
+        },
+        "GPIO5": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "GPIO2": {
+          "strap": "Strapping pin: keep it high or floating at boot."
+        },
+        "GPIO8": {
+          "funcs": [
+            "i2c_sda"
+          ],
+          "strap": "Strapping pin: must be high at boot to flash over USB. Also the onboard LED.",
+          "note": "Fine for I2C (pull-ups keep it high)."
+        },
+        "GPIO9": {
+          "funcs": [
+            "i2c_scl"
+          ],
+          "strap": "Strapping pin / BOOT button: pulled low at reset it enters download mode."
+        },
+        "GPIO20": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "GPIO21": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "GPIO4": {
+          "funcs": [
+            "spi_sck"
+          ]
+        },
+        "GPIO6": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "GPIO7": {
+          "funcs": [
+            "spi_cs"
+          ]
+        },
+        "3V3": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 500,
+          "note": "Onboard LDO (up to 500 mA), shared with the ESP32-C3."
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "vmin": 3.3,
+          "vmax": 6,
+          "note": "USB 5 V. Can also feed the board (3.3–6 V)."
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "wemos-d1-mini": {
+      "name": "Wemos / LOLIN D1 mini (ESP8266)",
+      "kind": "board",
+      "logic_v": 3.3,
+      "io_max_v": 3.6,
+      "io_max_ma": 12,
+      "pin_matrix": true,
+      "source": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
+      "verified": true,
+      "notes": "3.3 V I/O. A0 reads 0–3.2 V (onboard divider).",
+      "pins": {
+        "D*,TX,RX": {
+          "role": "gpio"
+        },
+        "A0": {
+          "role": "analog_in",
+          "input_only": true,
+          "funcs": [
+            "adc"
+          ],
+          "vmax": 3.2
+        },
+        "D0": {
+          "note": "GPIO16: no PWM, I2C or interrupts. Wire to RST for deep-sleep wake."
+        },
+        "D1": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "D2": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "D3": {
+          "strap": "GPIO0, 10 k pull-up: must be high at boot."
+        },
+        "D4": {
+          "strap": "GPIO2, 10 k pull-up, onboard LED: must be high at boot."
+        },
+        "D8": {
+          "funcs": [
+            "spi_cs"
+          ],
+          "strap": "GPIO15, 10 k pull-down: must be low at boot."
+        },
+        "D5": {
+          "funcs": [
+            "spi_sck"
+          ]
+        },
+        "D6": {
+          "funcs": [
+            "spi_miso"
+          ]
+        },
+        "D7": {
+          "funcs": [
+            "spi_mosi"
+          ]
+        },
+        "TX": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "RX": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "3V3": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 500,
+          "note": "500 mA on the original (ME6211); many clones use a 150 mA regulator."
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "vmin": 3.5,
+          "vmax": 6
+        },
+        "RST": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "esp-01": {
+      "name": "ESP-01 (ESP8266)",
+      "kind": "board",
+      "logic_v": 3.3,
+      "io_max_v": 3.6,
+      "io_max_ma": 12,
+      "pin_matrix": true,
+      "current_ma": {
+        "typ": 80,
+        "max": 170
+      },
+      "verified": false,
+      "source": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+      "notes": "No regulator: feed 3.3 V only. Wi-Fi peaks need a supply that can give 300 mA or more.",
+      "pins": {
+        "3V3": {
+          "role": "power_in",
+          "vmin": 3.0,
+          "vmax": 3.6
+        },
+        "GPIO0,GPIO2": {
+          "role": "gpio",
+          "strap": "Must be high at boot (GPIO0 low = flash mode)."
+        },
+        "TX": {
+          "role": "uart_tx",
+          "level": 3.3
+        },
+        "RX": {
+          "role": "uart_rx"
+        },
+        "EN": {
+          "role": "enable",
+          "required": true,
+          "note": "Tie high (10 k to 3.3 V) or the chip stays off."
+        },
+        "RST": {
+          "role": "reset"
+        },
+        "GND": {
+          "role": "ground"
+        }
+      }
+    },
+    "rpi-pico": {
+      "name": "Raspberry Pi Pico (RP2040)",
+      "kind": "board",
+      "logic_v": 3.3,
+      "io_max_v": 3.6,
+      "io_max_ma": 12,
+      "pin_matrix": true,
+      "source": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+      "verified": true,
+      "notes": "3.3 V I/O, not 5 V tolerant. Keep the 3V3 load under 300 mA.",
+      "pins": {
+        "GP*": {
+          "role": "gpio"
+        },
+        "GP26,GP27,GP28": {
+          "funcs": [
+            "adc"
+          ]
+        },
+        "GP0": {
+          "funcs": [
+            "uart_tx"
+          ]
+        },
+        "GP1": {
+          "funcs": [
+            "uart_rx"
+          ]
+        },
+        "GP4": {
+          "funcs": [
+            "i2c_sda"
+          ]
+        },
+        "GP5": {
+          "funcs": [
+            "i2c_scl"
+          ]
+        },
+        "3V3": {
+          "role": "power_out",
+          "v": 3.3,
+          "max_ma": 300
+        },
+        "VBUS": {
+          "role": "power_out",
+          "v": 5,
+          "note": "USB 5 V; empty when not on USB."
+        },
+        "VSYS": {
+          "role": "power_in",
+          "vmin": 1.8,
+          "vmax": 5.5,
+          "required": false,
+          "note": "Main input, 1.8–5.5 V. Fed from VBUS through a diode on USB."
+        },
+        "3V3_EN": {
+          "role": "enable",
+          "required": false
+        },
+        "RUN": {
+          "role": "reset"
+        },
+        "ADC_VREF": {
+          "role": "ref"
+        },
+        "GND,AGND": {
+          "role": "ground"
+        }
+      }
+    },
+    "bme280": {
+      "name": "BME280 breakout",
+      "kind": "sensor",
+      "i2c_addr": [
+        "0x76",
+        "0x77"
+      ],
+      "current_ma": {
+        "typ": 0.004,
+        "max": 0.714
+      },
+      "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+      "verified": true,
+      "notes": "Chip runs at 1.71–3.6 V. 0x76 with SDO to GND, 0x77 with SDO high.",
+      "pins": {
+        "VIN": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5,
+          "verified": false,
+          "note": "4-pin boards have a 3.3 V regulator and level shifting."
+        },
+        "VCC": {
+          "role": "power_in",
+          "vmin": 1.71,
+          "vmax": 3.6,
+          "note": "6-pin boards have no regulator: 3.3 V only."
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda"
+        },
+        "SCL": {
+          "role": "i2c_scl"
+        },
+        "CSB": {
+          "role": "input",
+          "note": "High (or floating on boards with a pull-up) selects I2C."
+        },
+        "SDO": {
+          "role": "input",
+          "note": "I2C address: GND = 0x76, 3.3 V = 0x77."
+        }
+      },
+      "variants": {
+        "4-pin I2C (VIN GND SCL SDA)": {
+          "io_max_v": 5.5,
+          "pins": {
+            "SDA,SCL": {
+              "pullup": "VIN"
+            }
+          }
+        },
+        "6-pin I2C/SPI (VCC GND SCL SDA CSB SDO)": {
+          "io_max_v": 3.6,
+          "pins": {
+            "SDA,SCL": {
+              "pullup": "VCC"
+            }
+          }
+        }
+      }
+    },
+    "bmp280": {
+      "name": "BMP280 breakout (6-pin)",
+      "kind": "sensor",
+      "i2c_addr": [
+        "0x76",
+        "0x77"
+      ],
+      "io_max_v": 3.6,
+      "current_ma": {
+        "typ": 0.003,
+        "max": 1.1
+      },
+      "source": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf",
+      "verified": true,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 1.71,
+          "vmax": 3.6,
+          "note": "The common 6-pin board has no regulator: 3.3 V only."
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VCC"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VCC"
+        },
+        "CSB": {
+          "role": "input"
+        },
+        "SDO": {
+          "role": "input",
+          "note": "I2C address: GND = 0x76, 3.3 V = 0x77."
+        }
+      }
+    },
+    "sgp30": {
+      "name": "SGP30 TVOC/eCO2 breakout",
+      "kind": "sensor",
+      "i2c_addr": [
+        "0x58"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 48,
+        "max": 48
+      },
+      "source": "https://learn.adafruit.com/adafruit-sgp30-gas-tvoc-eco2-mox-sensor/pinouts",
+      "verified": true,
+      "notes": "Chip runs at 1.8 V; the breakout has a 1.8 V regulator and level shifting. I2C address 0x58 is fixed. ~48 mA while measuring.",
+      "pins": {
+        "VIN": {
+          "role": "power_in",
+          "vmin": 3.0,
+          "vmax": 5.5,
+          "note": "Use the same voltage as your board's logic."
+        },
+        "1V8": {
+          "role": "power_out",
+          "v": 1.8,
+          "max_ma": 50
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VIN"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VIN"
+        }
+      }
+    },
+    "pms7003": {
+      "name": "Plantower PMS7003",
+      "kind": "sensor",
+      "io_max_v": 3.6,
+      "io_severity": "warn",
+      "current_ma": {
+        "typ": 100,
+        "max": 100
+      },
+      "uart": {
+        "baud": 9600
+      },
+      "source": "https://usermanual.wiki/Document/PMS7003seriesdata20manualEnglishV25.1220636559/html",
+      "verified": true,
+      "notes": "Needs 5 V for the fan, but RX, TX, SET and RESET are 3.3 V logic. With a 5 V board, add level shifting on the data lines. SET/RESET have internal pull-ups: leave them open if unused.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "TX": {
+          "role": "uart_tx",
+          "level": 3.3,
+          "required": true
+        },
+        "RX": {
+          "role": "uart_rx"
+        },
+        "SET": {
+          "role": "input",
+          "required": false,
+          "note": "High/floating = run, low = sleep."
+        },
+        "RESET": {
+          "role": "reset",
+          "note": "Low = reset."
+        },
+        "NC6,NC8": {
+          "role": "nc",
+          "note": "Factory debug pins: leave unconnected."
+        }
+      }
+    },
+    "sht31": {
+      "name": "SHT31-D breakout",
+      "kind": "sensor",
+      "i2c_addr": [
+        "0x44",
+        "0x45"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 0.6,
+        "max": 1.5
+      },
+      "source": "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+      "verified": true,
+      "pins": {
+        "VIN": {
+          "role": "power_in",
+          "vmin": 2.4,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VIN"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VIN"
+        },
+        "AD": {
+          "role": "input",
+          "note": "Address: low = 0x44, high = 0x45."
+        },
+        "AL": {
+          "role": "output",
+          "level_from": "VIN",
+          "required": false
+        }
+      }
+    },
+    "mq135": {
+      "name": "MQ-135 gas module",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 150,
+        "max": 160
+      },
+      "source": "https://www.olimex.com/Products/Components/Sensors/Gas/SNS-MQ135/resources/SNS-MQ135.pdf",
+      "verified": false,
+      "notes": "5 V heater (~33 Ω, ≤ 800 mW, about 150 mA). AO swings up to VCC, so a 5 V module can put 5 V on a 3.3 V ADC.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.9,
+          "vmax": 5.1
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "AO": {
+          "role": "analog_out",
+          "level_from": "VCC"
+        },
+        "DO": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "soil-cap": {
+      "name": "Capacitive soil moisture v1.2",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 5
+      },
+      "verified": false,
+      "source": "https://wiki.dfrobot.com/Capacitive_Soil_Moisture_Sensor_SKU_SEN0193",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "AOUT": {
+          "role": "analog_out",
+          "level": 3.0,
+          "note": "Output stays below ~3 V."
+        }
+      }
+    },
+    "ds18b20": {
+      "name": "DS18B20 (TO-92)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 1,
+        "max": 1.5
+      },
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf",
+      "verified": true,
+      "pins": {
+        "VDD": {
+          "role": "power_in",
+          "vmin": 3.0,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DQ": {
+          "role": "open_drain",
+          "needs_pullup": true,
+          "note": "Needs a 4.7 kΩ pull-up to VDD."
+        }
+      }
+    },
+    "oled-i2c": {
+      "name": "0.96\" SSD1306 OLED (I2C)",
+      "kind": "display",
+      "i2c_addr": [
+        "0x3C",
+        "0x3D"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 20,
+        "max": 30
+      },
+      "verified": false,
+      "source": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+      "notes": "Most 4-pin modules have a 3.3 V regulator and accept 3.3–5 V. Address is usually 0x3C.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": true
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": true
+        }
+      }
+    },
+    "ads1115": {
+      "name": "ADS1115 16-bit ADC",
+      "kind": "module",
+      "i2c_addr": [
+        "0x48",
+        "0x49",
+        "0x4A",
+        "0x4B"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 0.15,
+        "max": 0.3
+      },
+      "source": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+      "verified": true,
+      "pins": {
+        "VDD": {
+          "role": "power_in",
+          "vmin": 2.0,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VDD"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VDD"
+        },
+        "ADDR": {
+          "role": "input",
+          "note": "GND 0x48, VDD 0x49, SDA 0x4A, SCL 0x4B."
+        },
+        "ALRT": {
+          "role": "open_drain",
+          "required": false
+        },
+        "A0,A1,A2,A3": {
+          "role": "analog_in",
+          "vmax_from": "VDD",
+          "required": false,
+          "note": "Never above VDD + 0.3 V."
+        }
+      }
+    },
+    "ina219": {
+      "name": "INA219 current sensor",
+      "kind": "module",
+      "i2c_addr": [
+        "0x40",
+        "0x41",
+        "0x44",
+        "0x45"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 1,
+        "max": 1
+      },
+      "source": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+      "verified": true,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.0,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VCC"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VCC"
+        },
+        "VIN+,VIN-": {
+          "role": "sense",
+          "vmax": 26,
+          "required": false,
+          "note": "Shunt goes in series with the load, up to 26 V."
+        }
+      }
+    },
+    "hc05": {
+      "name": "HC-05 Bluetooth",
+      "kind": "module",
+      "io_max_v": 3.6,
+      "io_severity": "warn",
+      "current_ma": {
+        "typ": 30,
+        "max": 40
+      },
+      "uart": {
+        "baud": 9600
+      },
+      "source": "https://components101.com/wireless/hc-05-bluetooth-module",
+      "verified": false,
+      "notes": "The breakout regulates its supply, but RXD is 3.3 V logic: use a divider from a 5 V board's TX.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.6,
+          "vmax": 6
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "TXD": {
+          "role": "uart_tx",
+          "level": 3.3
+        },
+        "RXD": {
+          "role": "uart_rx"
+        },
+        "EN": {
+          "role": "input",
+          "required": false,
+          "note": "High at power-up = AT command mode."
+        },
+        "STATE": {
+          "role": "output",
+          "level": 3.3,
+          "required": false
+        }
+      }
+    },
+    "neo6m": {
+      "name": "NEO-6M GPS (GY-GPS6MV2)",
+      "kind": "module",
+      "io_max_v": 3.6,
+      "io_severity": "warn",
+      "current_ma": {
+        "typ": 45,
+        "max": 67
+      },
+      "uart": {
+        "baud": 9600
+      },
+      "verified": false,
+      "source": "https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_%28GPS.G6-HW-09005%29.pdf",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5,
+          "note": "Breakout has a 3.3 V regulator."
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "TX": {
+          "role": "uart_tx",
+          "level": 3.3
+        },
+        "RX": {
+          "role": "uart_rx",
+          "note": "3.3 V logic: divide down a 5 V TX."
+        }
+      }
+    },
+    "nrf24": {
+      "name": "nRF24L01+ radio",
+      "kind": "module",
+      "io_max_v": 5.25,
+      "current_ma": {
+        "typ": 12,
+        "max": 13.5
+      },
+      "source": "https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf",
+      "verified": true,
+      "notes": "Supply 1.9–3.6 V only (5 V destroys it); the data pins are 5 V tolerant. Put 10 µF across VCC/GND.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 1.9,
+          "vmax": 3.6
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "CE": {
+          "role": "input"
+        },
+        "CSN": {
+          "role": "spi_cs"
+        },
+        "SCK": {
+          "role": "spi_sck"
+        },
+        "MOSI": {
+          "role": "spi_mosi"
+        },
+        "MISO": {
+          "role": "spi_miso",
+          "level": 3.3
+        },
+        "IRQ": {
+          "role": "output",
+          "level": 3.3,
+          "required": false
+        }
+      }
+    },
+    "rc522": {
+      "name": "RC522 RFID",
+      "kind": "module",
+      "io_max_v": 3.6,
+      "io_severity": "warn",
+      "current_ma": {
+        "typ": 13,
+        "max": 26
+      },
+      "source": "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf",
+      "verified": true,
+      "notes": "3.3 V supply. The I/O pins aren't officially 5 V tolerant.",
+      "pins": {
+        "3.3V": {
+          "role": "power_in",
+          "vmin": 2.5,
+          "vmax": 3.6
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "spi_cs",
+          "note": "SPI chip select (SS)."
+        },
+        "SCK": {
+          "role": "spi_sck"
+        },
+        "MOSI": {
+          "role": "spi_mosi"
+        },
+        "MISO": {
+          "role": "spi_miso",
+          "level": 3.3
+        },
+        "IRQ": {
+          "role": "output",
+          "level": 3.3,
+          "required": false
+        },
+        "RST": {
+          "role": "reset"
+        }
+      }
+    },
+    "sd-spi": {
+      "name": "MicroSD card module (SPI)",
+      "kind": "module",
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 20,
+        "max": 100
+      },
+      "verified": false,
+      "source": "https://www.handsontec.com/dataspecs/module/Micro%20SD%20Card%20Module.pdf",
+      "notes": "Common module with an AMS1117-3.3 and a level-shifter: give it 5 V (it doesn't run reliably from 3.3 V).",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "CS": {
+          "role": "spi_cs"
+        },
+        "SCK": {
+          "role": "spi_sck"
+        },
+        "MOSI": {
+          "role": "spi_mosi"
+        },
+        "MISO": {
+          "role": "spi_miso",
+          "level": 3.3
+        }
+      }
+    },
+    "max7219": {
+      "name": "MAX7219 8×8 LED matrix",
+      "kind": "display",
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 40,
+        "max": 330
+      },
+      "verified": false,
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX7219-MAX7221.pdf",
+      "notes": "VIH is 3.5 V, so 3.3 V logic is out of spec (often works, not guaranteed).",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.0,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DIN": {
+          "role": "input",
+          "vih": 3.5
+        },
+        "CS": {
+          "role": "spi_cs",
+          "vih": 3.5
+        },
+        "CLK": {
+          "role": "spi_sck",
+          "vih": 3.5
+        },
+        "DOUT": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "relay1": {
+      "name": "Relay module 1-channel 5 V",
+      "kind": "module",
+      "current_ma": {
+        "typ": 72,
+        "max": 75
+      },
+      "verified": false,
+      "source": "https://www.songlerelay.com/Public/Uploads/20161104/581c81ac16e36.pdf",
+      "notes": "SRD-05VDC coil (~70 Ω, ~72 mA) driven by a transistor on the module. Some active-low modules don't switch off reliably from 3.3 V logic.",
+      "pins": {
+        "DC+,VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "DC-,GND": {
+          "role": "ground"
+        },
+        "IN": {
+          "role": "input"
+        },
+        "NO,COM,NC": {
+          "role": "contact",
+          "required": false,
+          "note": "Isolated contacts (up to 10 A / 250 VAC on the relay)."
+        }
+      }
+    },
+    "l298n": {
+      "name": "L298N motor driver",
+      "kind": "module",
+      "io_max_v": 7,
+      "current_ma": {
+        "typ": 36
+      },
+      "verified": false,
+      "source": "https://www.st.com/resource/en/datasheet/l298.pdf",
+      "notes": "With the 5 V jumper on, keep the motor supply ≤ 12 V and the 5V pin becomes an output.",
+      "pins": {
+        "12V": {
+          "role": "power_in",
+          "vmin": 5,
+          "vmax": 35
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "5V": {
+          "role": "power_out",
+          "v": 5,
+          "max_ma": 500,
+          "note": "Output from the onboard 78M05 when the jumper is fitted (input when it isn't)."
+        },
+        "ENA,ENB,IN1,IN2,IN3,IN4": {
+          "role": "input",
+          "vih": 2.3
+        },
+        "OUT1,OUT2,OUT3,OUT4": {
+          "role": "motor",
+          "required": false
+        }
+      }
+    },
+    "level-shifter": {
+      "name": "4-ch logic level shifter (BSS138)",
+      "kind": "module",
+      "io_max_v": 5.5,
+      "verified": false,
+      "source": "https://learn.sparkfun.com/tutorials/bi-directional-logic-level-converter-hookup-guide",
+      "pins": {
+        "HV": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5,
+          "note": "Higher voltage side (e.g. 5 V)."
+        },
+        "LV": {
+          "role": "power_in",
+          "vmin": 1.8,
+          "vmax": 3.6,
+          "note": "Lower voltage side (e.g. 3.3 V)."
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "HV1,HV2,HV3,HV4": {
+          "role": "shift",
+          "pullup": "HV",
+          "required": false
+        },
+        "LV1,LV2,LV3,LV4": {
+          "role": "shift",
+          "pullup": "LV",
+          "required": false
+        }
+      }
+    },
+    "tp4056": {
+      "name": "TP4056 Li-ion charger (protected)",
+      "kind": "power",
+      "verified": false,
+      "source": "https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf",
+      "notes": "OUT+ follows the battery: 3.0–4.2 V. Not a 3.3 V rail: use a regulator before 3.3 V parts.",
+      "pins": {
+        "IN+": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5,
+          "required": false
+        },
+        "IN-": {
+          "role": "ground"
+        },
+        "B+": {
+          "role": "battery",
+          "required": false
+        },
+        "B-": {
+          "role": "ground"
+        },
+        "OUT+": {
+          "role": "power_out",
+          "v": 4.2,
+          "vmin_out": 3.0,
+          "note": "Battery voltage, up to 4.2 V when charged."
+        },
+        "OUT-": {
+          "role": "ground"
+        }
+      }
+    },
+    "lm2596": {
+      "name": "LM2596 buck converter",
+      "kind": "power",
+      "verified": false,
+      "source": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+      "notes": "Adjustable output: set the trimmer with a meter before connecting anything. Input must be at least ~1.5 V above the output.",
+      "pins": {
+        "IN+": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 40
+        },
+        "IN-": {
+          "role": "ground"
+        },
+        "OUT+": {
+          "role": "power_out",
+          "v": null,
+          "max_ma": 2000,
+          "note": "Adjustable (1.25–37 V)."
+        },
+        "OUT-": {
+          "role": "ground"
+        }
+      }
+    },
+    "led": {
+      "name": "LED",
+      "kind": "led",
+      "current_ma": {
+        "typ": 10,
+        "max": 20
+      },
+      "verified": true,
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113SRD-D.pdf",
+      "notes": "Needs a series resistor: R = (supply − Vf) / I. About 220 Ω at 5 V, 100–150 Ω at 3.3 V for a red LED.",
+      "pins": {
+        "A": {
+          "role": "led_a"
+        },
+        "C": {
+          "role": "led_k"
+        }
+      }
+    },
+    "resistor": {
+      "name": "Resistor",
+      "kind": "passive",
+      "verified": true,
+      "pins": {
+        "1,2": {
+          "role": "passive"
+        }
+      }
+    },
+    "pushbutton": {
+      "name": "Push button 12 mm",
+      "kind": "switch",
+      "verified": true,
+      "notes": "Use INPUT_PULLUP and wire the other side to GND, or add a 10 kΩ pull-down.",
+      "pins": {
+        "*": {
+          "role": "switch",
+          "required": false
+        }
+      }
+    },
+    "pushbutton-6mm": {
+      "name": "Push button 6 mm",
+      "kind": "switch",
+      "verified": true,
+      "pins": {
+        "*": {
+          "role": "switch",
+          "required": false
+        }
+      }
+    },
+    "slide-switch": {
+      "name": "Slide switch",
+      "kind": "switch",
+      "verified": true,
+      "pins": {
+        "*": {
+          "role": "switch",
+          "required": false
+        }
+      }
+    },
+    "potentiometer": {
+      "name": "Potentiometer",
+      "kind": "passive",
+      "verified": true,
+      "pins": {
+        "VCC": {
+          "role": "passive"
+        },
+        "GND": {
+          "role": "passive"
+        },
+        "SIG": {
+          "role": "analog_out",
+          "level_from": "VCC"
+        }
+      }
+    },
+    "buzzer": {
+      "name": "Piezo buzzer",
+      "kind": "passive",
+      "current_ma": {
+        "typ": 5
+      },
+      "verified": false,
+      "pins": {
+        "1,2": {
+          "role": "passive"
+        }
+      }
+    },
+    "servo": {
+      "name": "Servo (SG90 class)",
+      "kind": "actuator",
+      "current_ma": {
+        "typ": 150,
+        "max": 650
+      },
+      "verified": false,
+      "source": "http://www.ee.ic.ac.uk/pcheung/teaching/DE1_EE/stores/sg90_datasheet.pdf",
+      "notes": "Stall current varies by maker (roughly 0.4–0.7 A). Power servos from a separate 5 V supply with a shared ground.",
+      "pins": {
+        "V+": {
+          "role": "power_in",
+          "vmin": 4.8,
+          "vmax": 6.0
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "PWM": {
+          "role": "input"
+        }
+      }
+    },
+    "hc-sr04": {
+      "name": "HC-SR04 ultrasonic",
+      "kind": "sensor",
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 15,
+        "max": 15
+      },
+      "source": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+      "verified": true,
+      "notes": "5 V part. ECHO outputs 5 V: use a divider (e.g. 1 kΩ / 2 kΩ) into a 3.3 V board.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "TRIG": {
+          "role": "input"
+        },
+        "ECHO": {
+          "role": "output",
+          "level_from": "VCC"
+        }
+      }
+    },
+    "dht22": {
+      "name": "DHT22 / AM2302",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 1,
+        "max": 1.5
+      },
+      "source": "https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf",
+      "verified": true,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 6
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "open_drain",
+          "needs_pullup": true,
+          "note": "Bare sensor: add a 10 kΩ pull-up to VCC."
+        },
+        "NC": {
+          "role": "nc"
+        }
+      }
+    },
+    "pir-motion-sensor": {
+      "name": "PIR motion sensor (HC-SR501)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 0.065
+      },
+      "source": "https://www.mpja.com/download/31227sc.pdf",
+      "verified": true,
+      "notes": "Output is 3.3 V high, so it's safe for 3.3 V and 5 V boards.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 20
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "OUT": {
+          "role": "output",
+          "level": 3.3
+        }
+      }
+    },
+    "photoresistor-sensor": {
+      "name": "LDR module (LM393)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 5
+      },
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DO": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        },
+        "AO": {
+          "role": "analog_out",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "ntc-temperature-sensor": {
+      "name": "NTC temperature module",
+      "kind": "sensor",
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "OUT": {
+          "role": "analog_out",
+          "level_from": "VCC"
+        }
+      }
+    },
+    "gas-sensor": {
+      "name": "MQ-2 gas module",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 150,
+        "max": 160
+      },
+      "source": "https://wiki.seeedstudio.com/Grove-Gas_Sensor-MQ2/",
+      "verified": true,
+      "notes": "5 V heater (≈33 Ω, ≤ 800 mW ≈ 150 mA). AOUT can reach 5 V.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.9,
+          "vmax": 5.1
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "AOUT": {
+          "role": "analog_out",
+          "level_from": "VCC"
+        },
+        "DOUT": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "flame-sensor": {
+      "name": "Flame sensor (LM393)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 5
+      },
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DOUT": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        },
+        "AOUT": {
+          "role": "analog_out",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "small-sound-sensor": {
+      "name": "Sound sensor (small)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 5
+      },
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DOUT": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        },
+        "AOUT": {
+          "role": "analog_out",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "big-sound-sensor": {
+      "name": "Sound sensor (big)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 5
+      },
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DOUT": {
+          "role": "output",
+          "level_from": "VCC",
+          "required": false
+        },
+        "AOUT": {
+          "role": "analog_out",
+          "level_from": "VCC",
+          "required": false
+        }
+      }
+    },
+    "heart-beat-sensor": {
+      "name": "Pulse sensor",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 4
+      },
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.0,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "OUT": {
+          "role": "analog_out",
+          "level_from": "VCC"
+        }
+      }
+    },
+    "ir-receiver": {
+      "name": "IR receiver (VS1838B)",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 1.5
+      },
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 2.7,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DAT": {
+          "role": "output",
+          "level_from": "VCC"
+        }
+      }
+    },
+    "hx711": {
+      "name": "HX711 load-cell amplifier",
+      "kind": "sensor",
+      "current_ma": {
+        "typ": 1.5
+      },
+      "source": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+      "verified": true,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 2.6,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DT": {
+          "role": "output",
+          "level_from": "VCC"
+        },
+        "SCK": {
+          "role": "input"
+        }
+      }
+    },
+    "lcd1602": {
+      "name": "LCD 16×2 (I2C backpack or parallel)",
+      "kind": "display",
+      "i2c_addr": [
+        "0x27",
+        "0x3F"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 25,
+        "max": 40
+      },
+      "verified": false,
+      "source": "https://www.ti.com/lit/ds/symlink/pcf8574.pdf",
+      "notes": "5 V display. The PCF8574 backpack pulls SDA/SCL up to VCC: on a 3.3 V board use a level shifter. Address 0x27 (PCF8574T) or 0x3F (PCF8574AT).",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VCC"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VCC"
+        },
+        "VDD": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "VSS": {
+          "role": "ground"
+        },
+        "V0": {
+          "role": "analog_in",
+          "note": "Contrast: wiper of a 10 kΩ pot."
+        },
+        "RS,E": {
+          "role": "input"
+        },
+        "RW": {
+          "role": "input",
+          "note": "Tie to GND for write-only."
+        },
+        "D0,D1,D2,D3": {
+          "role": "input",
+          "required": false
+        },
+        "D4,D5,D6,D7": {
+          "role": "input"
+        },
+        "A": {
+          "role": "led_a",
+          "required": false
+        },
+        "K": {
+          "role": "led_k",
+          "required": false
+        }
+      }
+    },
+    "lcd2004": {
+      "name": "LCD 20×4 (I2C backpack or parallel)",
+      "kind": "display",
+      "i2c_addr": [
+        "0x27",
+        "0x3F"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 30,
+        "max": 50
+      },
+      "verified": false,
+      "source": "https://www.ti.com/lit/ds/symlink/pcf8574.pdf",
+      "notes": "Same as the 16×2: 5 V, backpack pull-ups go to VCC.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "VCC"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "VCC"
+        },
+        "VDD": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "VSS": {
+          "role": "ground"
+        },
+        "V0": {
+          "role": "analog_in"
+        },
+        "RS,E,RW": {
+          "role": "input"
+        },
+        "D0,D1,D2,D3": {
+          "role": "input",
+          "required": false
+        },
+        "D4,D5,D6,D7": {
+          "role": "input"
+        },
+        "A": {
+          "role": "led_a",
+          "required": false
+        },
+        "K": {
+          "role": "led_k",
+          "required": false
+        }
+      }
+    },
+    "ssd1306": {
+      "name": "SSD1306 OLED 128×64 (SPI)",
+      "kind": "display",
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 20,
+        "max": 30
+      },
+      "verified": false,
+      "source": "https://learn.adafruit.com/monochrome-oled-breakouts/wiring-128x64-oleds",
+      "pins": {
+        "VIN": {
+          "role": "power_in",
+          "vmin": 3.0,
+          "vmax": 5.5
+        },
+        "3V3": {
+          "role": "power_out",
+          "v": 3.3,
+          "required": false
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "DATA": {
+          "role": "spi_mosi"
+        },
+        "CLK": {
+          "role": "spi_sck"
+        },
+        "DC": {
+          "role": "input"
+        },
+        "RST": {
+          "role": "reset"
+        },
+        "CS": {
+          "role": "spi_cs"
+        }
+      }
+    },
+    "mpu6050": {
+      "name": "MPU-6050 (GY-521)",
+      "kind": "sensor",
+      "i2c_addr": [
+        "0x68",
+        "0x69"
+      ],
+      "io_max_v": 3.6,
+      "io_severity": "warn",
+      "current_ma": {
+        "typ": 3.9,
+        "max": 4
+      },
+      "source": "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf",
+      "verified": true,
+      "notes": "GY-521 has a 3.3 V regulator and 4.7 kΩ pull-ups to 3.3 V, so the bus sits at 3.3 V. Address 0x68 (AD0 low) or 0x69.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": 3.3
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": 3.3
+        },
+        "XDA,XCL": {
+          "role": "i2c_aux",
+          "required": false
+        },
+        "AD0": {
+          "role": "input",
+          "required": false,
+          "note": "High = address 0x69."
+        },
+        "INT": {
+          "role": "output",
+          "level": 3.3,
+          "required": false
+        }
+      }
+    },
+    "ds1307": {
+      "name": "DS1307 RTC (Tiny RTC)",
+      "kind": "module",
+      "i2c_addr": [
+        "0x68"
+      ],
+      "io_max_v": 5.5,
+      "current_ma": {
+        "typ": 1,
+        "max": 1.5
+      },
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS1307.pdf",
+      "verified": true,
+      "notes": "5 V part (4.5–5.5 V). Fixed address 0x68: clashes with an MPU-6050 at its default address.",
+      "pins": {
+        "5V": {
+          "role": "power_in",
+          "vmin": 4.5,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "SDA": {
+          "role": "i2c_sda",
+          "pullup": "5V"
+        },
+        "SCL": {
+          "role": "i2c_scl",
+          "pullup": "5V"
+        },
+        "SQW": {
+          "role": "open_drain",
+          "required": false
+        }
+      }
+    },
+    "ky-040": {
+      "name": "KY-040 rotary encoder",
+      "kind": "input",
+      "verified": false,
+      "notes": "CLK and DT have 10 kΩ pull-ups to + on the board. SW has none: use INPUT_PULLUP.",
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "CLK,DT": {
+          "role": "output",
+          "level_from": "VCC"
+        },
+        "SW": {
+          "role": "switch",
+          "required": false
+        }
+      }
+    },
+    "analog-joystick": {
+      "name": "Analog joystick",
+      "kind": "input",
+      "verified": false,
+      "pins": {
+        "VCC": {
+          "role": "power_in",
+          "vmin": 3.3,
+          "vmax": 5.5
+        },
+        "GND": {
+          "role": "ground"
+        },
+        "VERT,HORZ": {
+          "role": "analog_out",
+          "level_from": "VCC"
+        },
+        "SEL": {
+          "role": "switch",
+          "required": false
+        }
+      }
+    },
+    "neopixel": {
+      "name": "WS2812B NeoPixel",
+      "kind": "led",
+      "current_ma": {
+        "typ": 20,
+        "max": 60
+      },
+      "source": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",
+      "verified": true,
+      "notes": "VIH is 0.7 × VDD (3.5 V at 5 V), so 3.3 V data is out of spec at 5 V. Add a ~330 Ω resistor on DIN.",
+      "pins": {
+        "VDD": {
+          "role": "power_in",
+          "vmin": 3.5,
+          "vmax": 5.3
+        },
+        "VSS": {
+          "role": "ground"
+        },
+        "DIN": {
+          "role": "input",
+          "vih_ratio": 0.7,
+          "vih_ref": "VDD"
+        },
+        "DOUT": {
+          "role": "output",
+          "level_from": "VDD",
+          "required": false
+        }
+      }
+    },
+    "ks2e-m-dc5": {
+      "name": "KS2E-M-DC5 relay (bare)",
+      "kind": "actuator",
+      "verified": true,
+      "source": "https://forums.parallax.com/uploads/attachments/55032/58837.pdf",
+      "notes": "5 V coil, < 0.36 W (up to ~72 mA). Drive it through a transistor with a flyback diode; never straight from a GPIO.",
+      "pins": {
+        "COIL1,COIL2": {
+          "role": "coil",
+          "coil_ma": 72,
+          "coil_v": 5
+        },
+        "NO1,NC1,P1,NO2,NC2,P2": {
+          "role": "contact",
+          "required": false
+        }
+      }
+    },
+    "opamp": {
+      "name": "Op-amp (LM358 / generic, single supply)",
+      "kind": "ic",
+      "verified": true,
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "notes": "LM358: 3–32 V single supply. Inputs and output are signals, not power pins.",
+      "pins": {
+        "V+": {
+          "role": "power_in",
+          "vmin": 3,
+          "vmax": 32
+        },
+        "V-": {
+          "role": "ground",
+          "note": "Single supply: GND. With a dual supply this is the negative rail."
+        },
+        "IN+,IN-": {
+          "role": "input",
+          "note": "Op-amp input (signal). Keep it within the supply range."
+        },
+        "OUT": {
+          "role": "output",
+          "note": "Op-amp output (signal)."
+        }
+      }
+    }
+  }
+}

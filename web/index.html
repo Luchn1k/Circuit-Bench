@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit Bench</title>
+<meta name="description" content="Design and simulate Arduino and ESP circuits in the browser, with an AI assistant.">
+<meta name="application-name" content="Circuit Bench"><meta name="apple-mobile-web-app-title" content="Circuit Bench">
+<meta name="theme-color" content="#f7f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1b1c1f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-toolbar.css">
+<link rel="stylesheet" href="css/03-layout.css">
+<link rel="stylesheet" href="css/04-canvas.css">
+<link rel="stylesheet" href="css/05-panels.css">
+<link rel="stylesheet" href="css/06-dialogs.css">
+<meta property="og:title" content="Circuit Bench"><meta property="og:image" content="icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <button class="tb ic mobi" id="bLib" aria-label="Parts">☰</button>
+  <div class="brand"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17191d"/><rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#fff" stroke-opacity=".12"/><path d="M5 16.5H10.5L13.5 8.5L18.5 24.5L21.5 16.5H27" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Circuit Bench</div>
+  <input id="pname" maxlength="80" aria-label="Design name" value="Untitled circuit" data-tip="Design name: click to rename">
+  <button class="tb" id="bDes" data-tip="Your designs: new, open, duplicate, delete">Designs ▾</button>
+  <div class="sp"></div>
+  <div class="grp">
+    <button class="tb" id="bTpl" data-tip="Start from a ready-made circuit">Templates</button>
+    <button class="tb ic" id="bUndo" data-tip="Undo|Ctrl Z" aria-label="Undo">↶</button>
+    <button class="tb ic" id="bRedo" data-tip="Redo|Ctrl Y" aria-label="Redo">↷</button>
+    <button class="tb ic" id="bRot" data-tip="Rotate selected part 90°|R" aria-label="Rotate">⟳</button>
+    <button class="tb ic" id="bDel" data-tip="Delete selected part or wire|Del" aria-label="Delete">✕</button>
+  </div>
+  <div class="grp">
+    <button class="tb ic" id="bZo" aria-label="Zoom out" data-tip="Zoom out|−">−</button><span id="zl">100%</span><button class="tb ic" id="bZi" aria-label="Zoom in" data-tip="Zoom in|+">+</button>
+    <button class="tb" id="bFit" data-tip="Fit the whole circuit on screen|F">Fit</button>
+  </div>
+  <div class="grp">
+    <button class="tb" id="bCode" data-tip="Write Arduino code and run it on this circuit">▶ Code</button>
+    <button class="tb" id="bPower" data-tip="Power the circuit without code: boards and LEDs light up, supplies can be adjusted">⏻ Power</button>
+    <button class="tb" id="bChk" data-tip="Check the circuit: supplies, 5 V vs 3.3 V, TX/RX, I2C">Check<span class="badge" id="ckBadge2"></span></button>
+    <button class="tb" id="bAI" data-tip="AI assistant: describe a circuit and it builds it"><span class="dot" id="aiDot"></span>AI</button>
+    <button class="tb" id="bImp" data-tip="Open a project file or a Wokwi diagram.json">Import</button>
+    <button class="tb pri" id="bExp" data-tip="PNG, SVG, Wokwi, project file, netlist or sketch">Export</button>
+    <button class="tb ic" id="bTheme" aria-label="Toggle light or dark mode" data-tip="Switch light / dark mode">☾</button>
+    <button class="tb ic" id="bHelp" aria-label="Help and tour" data-tip="Quick tour and shortcuts">?</button>
+    <button class="tb ic mobi" id="bSide" aria-label="Inspector">ⓘ</button>
+  </div>
+</header>
+
+<div class="app">
+<aside id="lib" aria-label="Parts library">
+  <input id="q" type="search" placeholder="Search parts — e.g. servo, 555, LCD" aria-label="Search parts">
+  <div id="cdnNote">Realistic Arduino parts could not load (network). Schematic parts still work.</div>
+  <div id="cats"></div>
+</aside>
+
+<div id="mid"><main id="stage" tabindex="0" aria-label="Circuit canvas"><div id="grid" aria-hidden="true"></div>
+  <div id="world"><div id="parts"></div><div id="labels"></div>
+    <svg id="wires"><g id="gw"></g><g id="gj"></g><g id="ghl"></g><path id="guide"/><path id="pv"/><circle id="hr" r="5"/></svg>
+  </div>
+  <div id="mq"></div><div id="tip"></div>
+  <div id="empty"><div><b>Empty bench</b>Drag a part in from the left, or open Templates.</div></div>
+  <div id="hint">Click a <b>pin</b> to start a wire · <b>drag</b> empty space to select · <b>right-drag</b> to pan · <b>double-click</b> a wire to add a bend · <b>?</b> tour</div>
+  <script>if(matchMedia("(pointer:coarse)").matches)document.getElementById("hint").innerHTML="<b>Tap</b> a pin to start a wire · <b>drag</b> to pan · <b>pinch</b> to zoom · <b>tap</b> a part to select it · <b>?</b> tour"</script>
+  <div id="simPill" hidden><span class="dot online"></span><span id="simTxt">Simulating</span><button class="tb" id="simStop2" data-tip="Stop the simulation">■ Stop</button></div>
+</main>
+<section id="dock" hidden aria-label="Code and simulation">
+  <div id="dockGrip" title="Drag to resize"></div>
+  <div class="dk-bar">
+    <button class="tb pri" id="simRun" data-tip="Compile on the server and run it on your circuit|Ctrl Enter">▶ Run</button>
+    <button class="tb" id="simStop" disabled data-tip="Stop the simulation">■ Stop</button>
+    <span id="simSt" class="dk-st">Ready</span><span class="sp"></span>
+    <button class="tb" id="simStarter" data-tip="Replace the code with a starter sketch made from your wiring">Starter sketch</button>
+    <button class="tb" id="simWokwi" data-tip="Run on Wokwi's cloud simulator (ESP32, Mega, Pico; needs a token on the server)">Run on Wokwi</button>
+    <button class="tb ic" id="dockX" aria-label="Close code panel" data-tip="Close">✕</button>
+  </div>
+  <div class="dk-body">
+    <div class="dk-ed"><div class="gut" id="gut"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Arduino sketch"></textarea></div>
+    <div class="dk-side">
+      <div class="dk-tabs" role="tablist"><button role="tab" data-dk="ser" aria-selected="true">Serial &amp; power</button><button role="tab" data-dk="ai" aria-selected="false" data-tip="Coding assistant: edits only the lines that need to change">✦ AI code</button></div>
+      <div class="dk-pane" id="dkSer">
+      <div class="dk-h">Serial monitor<span class="sp"></span><button class="lnk" id="serClr">Clear</button></div>
+      <pre id="ser" aria-live="polite"></pre>
+      <div class="dk-in"><input id="serIn" placeholder="Send to Serial… (Enter)" aria-label="Send to Serial"></div>
+      <div id="sens"></div>
+      <pre id="clog" hidden></pre>
+      </div>
+      <div class="dk-pane" id="dkAi" hidden>
+        <div id="cAiLog" aria-live="polite"></div>
+        <div class="cai-ctx" id="cAiCtx"></div>
+        <textarea id="cAiIn" placeholder="Ask for a change, e.g. “blink twice as fast” or “fix line 12”. Select lines first to target them. (Enter to send)" aria-label="Message to the coding assistant"></textarea>
+        <div class="row" style="margin:0"><button class="tb pri" id="cAiGo">Send</button><button class="tb" id="cAiClr" data-tip="Forget this conversation">Clear</button></div>
+      </div>
+    </div>
+  </div>
+</section></div>
+
+<aside id="side" aria-label="Inspector">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="ins" aria-selected="true" data-tip="Properties of the selection">Inspect</button>
+    <button role="tab" data-t="net" aria-selected="false" data-tip="Which pins are connected together">Nets</button>
+    <button role="tab" data-t="chk" aria-selected="false" data-tip="Electrical check: supplies, logic levels, buses">Check<span class="badge" id="ckBadge"></span></button>
+    <button role="tab" data-t="bom" aria-selected="false" data-tip="Bill of materials">BOM</button>
+    <button role="tab" data-t="code" aria-selected="false" data-tip="Arduino starter sketch from your wiring">Code</button>
+    <button role="tab" data-t="ai" aria-selected="false" data-tip="Chat with the AI assistant">AI</button>
+  </div>
+  <div id="pane"></div>
+</aside>
+</div>
+
+<div id="toasts" aria-live="polite"></div><div id="tt" role="tooltip"></div>
+<footer class="foot"><span id="sXY">x 0 · y 0</span><span id="sCnt"></span><span id="sMode">Ready</span></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><header><h2 id="mt"></h2><button class="tb ic" id="mx" aria-label="Close">✕</button></header><div class="bd" id="mb"></div></div></div>
+<input type="file" id="fin" accept=".json,application/json" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/@wokwi/elements@1.9.2/dist/wokwi-elements.bundle.min.js" onerror="window.__wkFail=1"></script>
+<script src="js/01-core.js"></script>
+<script src="js/02-parts.js"></script>
+<script src="js/03-model.js"></script>
+<script src="js/04-canvas.js"></script>
+<script src="js/05-panels.js"></script>
+<script src="js/06-files.js"></script>
+<script src="js/07-ui.js"></script>
+<script src="js/08-sim.js"></script>
+<script src="js/09-code-ai.js"></script>
+<script src="js/10-boot.js"></script>
+</body>
+</html>

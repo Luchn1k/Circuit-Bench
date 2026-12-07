@@ -1,0 +1,60 @@
+# circuit-agent: files the server and tools create at run time.
+# The repo-root .gitignore covers the general rules; this one is specific to this folder,
+# and also works if circuit-agent/ is used as a repository on its own.
+
+# Secrets: keys for the LLM, Wokwi token, API token
+.env
+.env.*
+!.env.example
+
+# Python environment and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Specs database (created on first run, rebuilt from specs_seed.json)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Sketch builds and simulator output (arduino-cli, Wokwi)
+build/
+out/
+*.hex
+*.elf
+*.bin
+*.eep
+wokwi.toml
+diagram.json
+
+# LiteLLM / LangChain caches
+.litellm_cache/
+.langchain.db
+
+# Playwright MCP (headless browser) artefacts
+.playwright-mcp/
+node_modules/
+
+# Logs and scratch files
+*.log
+*.tmp
+*.bak
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

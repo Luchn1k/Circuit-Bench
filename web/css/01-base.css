@@ -1,0 +1,14 @@
+/* VOICE: a precise bench instrument — quiet chrome, the circuit is the hero
+   IDEA: an engineer's schematic sheet on an aluminium workbench
+   PICTURE: the live canvas — real Arduino boards and ANSI symbols wired together
+   COLOUR and TYPE: aluminium + black chrome, one orange pointer for selection; Geist + Geist Mono
+   LAYOUT: parts drawer left, canvas centre, inspector right; drawers slide over below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1b1c1f);--ink:light-dark(#121314,#e8e9eb);--mut:light-dark(#5d6168,#9a9ea6);--line:light-dark(#d3d5d9,#2c2e33);--acc:#ff4f00;--paper:light-dark(#fcfcfb,#0f1012);--grid:light-dark(#e6e7e9,#1c1e22);--sch:light-dark(#1b1c1e,#d9dadd);--wk:light-dark(#1f1f1f,#c9cacd);--ww:light-dark(#c4c4c4,#f2f2f2);--chip:light-dark(#eceef0,#25272b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Geist,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

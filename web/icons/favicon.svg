@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Circuit Bench favicon: simplified mark for 16–32 px tabs (no grid, thicker trace). -->
+  <rect width="32" height="32" rx="7" fill="#17191d"/>
+  <path d="M5 16.5H10.5L13.5 8.5L18.5 24.5L21.5 16.5H27" fill="none" stroke="#ff4f00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
