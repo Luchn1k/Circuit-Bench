@@ -20,6 +20,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_mcp_adapters.tools import load_mcp_tools
 
 import erc
+import pcb as pcbgen
 import sim
 import specs as specdb
 from agent import run_agent, stream_agent
@@ -127,7 +128,8 @@ async def health(recheck: bool = False):
         (["find_images", "view_image"] if settings.web_tools and vision_enabled() else []) + [t.name for t in MCP_TOOLS]
     return {"ok": True, "model": settings.llm_model, "configured": not missing and reach["reachable"] is not False,
             "missing": missing, "reachable": reach["reachable"], "llm_error": reach["error"],
-            "vision": vision_enabled(), "tools": tools, "specs": len(specdb.list_all()), "check": True}
+            "vision": vision_enabled(), "tools": tools, "specs": len(specdb.list_all()), "check": True,
+            "pcb": pcbgen.status()["installed"]}
 
 
 @app.post("/api/check")
@@ -140,6 +142,24 @@ def check(req: CheckRequest, x_api_token: str | None = Header(None)):
     except (KeyError, TypeError, AttributeError, ValueError) as e:   # e.g. a stored spec with a bad shape
         log.exception("check failed")
         raise HTTPException(422, f"Could not check this circuit: {type(e).__name__}: {str(e)[:200]}")
+
+
+class PcbRequest(CheckRequest):
+    name: str = ""
+    wired_pins: list[str] = Field(default_factory=list)
+    options: dict = Field(default_factory=dict)   # {router, layers, trace_width, power_width (mm), outlines, labels}
+
+
+@app.post("/api/pcb")
+async def make_pcb(req: PcbRequest, x_api_token: str | None = Header(None)):
+    """Placed + routed PCB (SVG, schematic SVG, KiCad files) from the circuit's parts and nets. No LLM needed."""
+    check_token(x_api_token)
+    dump = lambda xs: None if xs is None else [x.model_dump() for x in xs]
+    parts = dump(req.parts)
+    nets = dump(req.nets)
+    if nets is None:
+        nets = erc.nets_from_wires(parts, dump(req.wires) or [])
+    return await pcbgen.generate(parts, nets, req.options, name=req.name, wired_pins=req.wired_pins)
 
 
 class CompileRequest(BaseModel):

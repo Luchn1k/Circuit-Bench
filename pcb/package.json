@@ -1,0 +1,14 @@
+{
+  "name": "circuit-bench-pcb",
+  "private": true,
+  "type": "module",
+  "description": "PCB generator used by circuit-agent/pcb.py: places parts, autoroutes, exports SVG and KiCad (tscircuit).",
+  "dependencies": {
+    "circuit-json-to-bom-csv": "^0.0.28",
+    "circuit-json-to-gerber": "^0.0.132",
+    "circuit-json-to-kicad": "*",
+    "dsn-converter": "^0.0.92",
+    "polygon-clipping": "^0.15.7",
+    "tscircuit": "*"
+  }
+}

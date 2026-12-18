@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 import erc
 import sim
+import pcb as pcbgen
 import specs as specdb
 from config import settings
 from ask import ASK_RULE, ask_tool
@@ -41,6 +42,8 @@ How to work:
 4. Prefer real modules (Wokwi parts and breakout modules) for Arduino/ESP projects; use schematic symbols (resistor_s, cap, gnd, vcc...) for analog schematics.
 5. Electrical care: share GND between boards and modules, use 3.3 V for 3.3 V-logic parts, add current-limit resistors for LEDs, note level shifting when 5 V logic meets 3.3 V parts.
    Use get_part_specs for supply range, logic level and I2C address when unsure.
+5b. When the user asks for a PCB, board layout, Gerber or KiCad files, build and check the circuit first, then call generate_pcb
+   (it places footprints and autoroutes). Tell them the preview opens in the PCB window and mention routing problems it reports.
 6. When the user wants code or a working project, call write_code with a complete sketch for the pins you wired
    (Uno/Nano sketches run live in the designer's simulator).
 7. create_diagram answers with the nets that are really connected and a rules check. Read them: every pin you name in
@@ -132,7 +135,9 @@ def build_tools(catalog: dict, diagram: dict | None, actions: list[dict]):
     @tool
     def get_current_diagram() -> str:
         """Return the user's current circuit (parts, attributes and wires)."""
-        return json.dumps(diagram or {"parts": [], "wires": []})
+        if not diagram:
+            return json.dumps({"parts": [], "wires": []})
+        return json.dumps({k: v for k, v in diagram.items() if k != "pcb_parts"})
 
     @tool
     def create_custom_module(name: str, left: list[str] | None = None, right: list[str] | None = None,
@@ -271,6 +276,40 @@ def build_tools(catalog: dict, diagram: dict | None, actions: list[dict]):
         return ("\n".join(lines) or "No errors or warnings.") + tail
 
     @tool
+    async def generate_pcb(layers: int = 2, packing: str = "normal", trace_width: float = 0.25, power_width: float = 0.0, outlines: bool = True, labels: bool = True) -> str:
+        """Turn the circuit you just built (or the user's current one) into a real PCB layout: footprints placed and traces
+        autorouted, shown to the user as a PCB preview they can download as SVG or KiCad files. Call it when the user asks
+        for a PCB, board layout, Gerber or KiCad. Reports routed traces and any routing problems.
+        layers: 1 for single-layer (one copper side, no vias/crossings) or 2 for double-layer (default 2);
+        packing: 'normal' (default, keeps canvas spacing) or 'tight' (compact board with minimal gaps);
+        trace_width: signal trace thickness in mm (0.1-2, default 0.25); power_width: thickness for power/GND nets (0 = same as
+        trace_width, use 0.5-1 for power); outlines=false leaves out the part outlines (silkscreen/fabrication drawings);
+        labels=false leaves out reference text."""
+        d = built_circuit()
+        if d:
+            cp = check_parts(d)
+            nets = erc.nets_from_wires(cp, d["wires"])
+            board_name = d.get("name") or ""
+            wired_pins = [e for w in d["wires"] for e in (w.get("a"), w.get("b")) if e]
+        elif diagram and diagram.get("parts"):
+            cp = diagram.get("pcb_parts") or check_parts(diagram)
+            nets = diagram.get("nets") or erc.nets_from_wires(check_parts(diagram), diagram.get("wires", []))
+            board_name = diagram.get("name") or ""
+            wired_pins = [e for w in diagram.get("wires", []) for e in (w.get("a"), w.get("b")) if e]
+        else:
+            return "No circuit yet. Build one with create_diagram first."
+        res = await pcbgen.generate(cp, nets, {"layers": 1 if layers == 1 else 2,
+                                               "packing": "tight" if packing == "tight" else "normal",
+                                               "trace_width": trace_width,
+                                               "power_width": power_width or trace_width,
+                                               "outlines": outlines, "labels": labels},
+                                    name=board_name, wired_pins=wired_pins)
+        if res.get("ok"):
+            actions[:] = [a for a in actions if a["type"] != "pcb"]
+            actions.append({"type": "pcb", **res})
+        return pcbgen.summary(res)
+
+    @tool
     def get_part_specs(part_type: str) -> str:
         """Electrical specs of a part type from the specs database: supply range, logic level, pin roles, I2C address, current."""
         s = specdb.get(part_type)
@@ -297,7 +336,7 @@ def build_tools(catalog: dict, diagram: dict | None, actions: list[dict]):
         actions.append({"type": "code", "code": code})
         return "Sketch placed in the editor." + note
 
-    tools = [search_parts, get_part_pins, get_current_diagram, create_custom_module, create_diagram, check_circuit, get_part_specs, write_code, ask_tool(actions)]
+    tools = [search_parts, get_part_pins, get_current_diagram, create_custom_module, create_diagram, check_circuit, get_part_specs, write_code, generate_pcb, ask_tool(actions)]
 
     if settings.agent_can_save_specs:
         @tool

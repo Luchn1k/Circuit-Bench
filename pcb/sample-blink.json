@@ -1,0 +1,13 @@
+{
+  "name": "Blink",
+  "parts": [
+    {"id": "uno", "type": "arduino-uno", "attrs": {}, "pins": ["A5","A4","AREF","GND.1","13","12","11","10","9","8","7","6","5","4","3","2","1","0","IOREF","RESET","3.3V","5V","GND.2","GND.3","VIN","A0","A1","A2","A3"]},
+    {"id": "r1", "type": "resistor", "attrs": {"value": "220"}, "pins": ["1", "2"]},
+    {"id": "led1", "type": "led", "attrs": {"color": "red"}, "pins": ["A", "C"]}
+  ],
+  "nets": [
+    {"name": "N1", "keys": ["uno:13", "r1:2"]},
+    {"name": "N2", "keys": ["r1:1", "led1:A"]},
+    {"name": "GND", "keys": ["led1:C", "uno:GND.1"]}
+  ]
+}

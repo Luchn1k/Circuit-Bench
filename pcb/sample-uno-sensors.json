@@ -1,0 +1,105 @@
+{
+  "name": "Uno Sensor Node",
+  "parts": [
+    {
+      "id": "uno",
+      "type": "arduino-uno",
+      "board": true,
+      "x": 60,
+      "y": 120,
+      "rot": 0,
+      "w": 260,
+      "h": 202,
+      "attrs": {},
+      "pins": ["AREF","GND.1","13","12","11","10","9","8","7","6","5","4","3","2","1","0","IOREF","RESET","3.3V","5V","GND.2","GND.3","VIN","A0","A1","A2","A3","A4","A5"],
+      "pin_pos": [
+        {"name":"AREF","x":92,"y":12},{"name":"GND.1","x":101.6,"y":12},{"name":"13","x":111.2,"y":12},{"name":"12","x":120.8,"y":12},
+        {"name":"11","x":130.4,"y":12},{"name":"10","x":140,"y":12},{"name":"9","x":149.6,"y":12},{"name":"8","x":159.2,"y":12},
+        {"name":"7","x":173.6,"y":12},{"name":"6","x":183.2,"y":12},{"name":"5","x":192.8,"y":12},{"name":"4","x":202.4,"y":12},
+        {"name":"3","x":212,"y":12},{"name":"2","x":221.6,"y":12},{"name":"1","x":231.2,"y":12},{"name":"0","x":240.8,"y":12},
+        {"name":"IOREF","x":116,"y":190},{"name":"RESET","x":125.6,"y":190},{"name":"3.3V","x":135.2,"y":190},{"name":"5V","x":144.8,"y":190},
+        {"name":"GND.2","x":154.4,"y":190},{"name":"GND.3","x":164,"y":190},{"name":"VIN","x":173.6,"y":190},
+        {"name":"A0","x":188,"y":190},{"name":"A1","x":197.6,"y":190},{"name":"A2","x":207.2,"y":190},
+        {"name":"A3","x":216.8,"y":190},{"name":"A4","x":226.4,"y":190},{"name":"A5","x":236,"y":190}
+      ]
+    },
+    {
+      "id": "sgp1",
+      "type": "sgp30",
+      "board": false,
+      "x": 380,
+      "y": 110,
+      "rot": 0,
+      "w": 68,
+      "h": 74,
+      "attrs": {},
+      "pins": ["VIN","GND","SCL","SDA"],
+      "pin_pos": [
+        {"name":"VIN","x":19.6,"y":64},{"name":"GND","x":29.2,"y":64},{"name":"SCL","x":38.8,"y":64},{"name":"SDA","x":48.4,"y":64}
+      ]
+    },
+    {
+      "id": "pir1",
+      "type": "pir-motion-sensor",
+      "board": false,
+      "x": 440,
+      "y": 200,
+      "rot": 0,
+      "w": 110,
+      "h": 86,
+      "attrs": {},
+      "pins": ["VCC","OUT","GND"],
+      "pin_pos": [
+        {"name":"VCC","x":45.4,"y":78},{"name":"OUT","x":55,"y":78},{"name":"GND","x":64.6,"y":78}
+      ]
+    },
+    {
+      "id": "psu1",
+      "type": "dc-power-supply",
+      "board": false,
+      "x": 410,
+      "y": 330,
+      "rot": 0,
+      "w": 120,
+      "h": 80,
+      "attrs": {},
+      "pins": ["+","-"],
+      "pin_pos": [
+        {"name":"+","x":42,"y":66},{"name":"-","x":78,"y":66}
+      ]
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "board": false,
+      "x": 585,
+      "y": 150,
+      "rot": 0,
+      "w": 24,
+      "h": 48,
+      "attrs": {"color": "red"},
+      "pins": ["A","C"]
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "board": false,
+      "x": 580,
+      "y": 215,
+      "rot": 0,
+      "w": 48,
+      "h": 18,
+      "attrs": {"value": "220"},
+      "pins": ["1","2"]
+    }
+  ],
+  "nets": [
+    {"name": "5V", "keys": ["uno:5V", "sgp1:VIN", "pir1:VCC", "psu1:+"]},
+    {"name": "GND", "keys": ["uno:GND.1", "uno:GND.2", "sgp1:GND", "pir1:GND", "psu1:-", "r1:2"]},
+    {"name": "SDA", "keys": ["uno:A4", "sgp1:SDA"]},
+    {"name": "SCL", "keys": ["uno:A5", "sgp1:SCL"]},
+    {"name": "PIR_OUT", "keys": ["uno:2", "pir1:OUT"]},
+    {"name": "LED_DRV", "keys": ["uno:13", "led1:A"]},
+    {"name": "LED_R", "keys": ["led1:C", "r1:1"]}
+  ]
+}

@@ -135,7 +135,7 @@ function getCatalog(){const n=Object.keys(REG).length;if(CAT&&CAT.n===n)return C
   for(const R of Object.values(REG)){let pins=[];try{if(R.kind==='s')pins=R.draw({...R.def}).pins.map(p=>p[0]);else if(customElements.get(R.tag)){const el=document.createElement(R.tag);for(const [k,v] of Object.entries(R.def))el.setAttribute(k,v);pins=(el.pinInfo||[]).map(p=>p.name)}}catch(e){}
     d[R.type]={name:R.name,category:R.cat,board:!!R.board,pins,options:Object.fromEntries((R.props||[]).filter(p=>p[2]==='sel').map(p=>[p[0],p[3]]))}}
   CAT={n,d};return d}
-const diagramSummary=()=>({name:state.name,parts:state.parts.map(p=>({id:p.id,type:p.type,attrs:p.attrs})),wires:state.wires.map(w=>({a:w.a,b:w.b,color:w.color})),nets:checkPayload().nets});
+const diagramSummary=()=>({name:state.name,parts:state.parts.map(p=>({id:p.id,type:p.type,attrs:p.attrs})),wires:state.wires.map(w=>({a:w.a,b:w.b,color:w.color})),nets:checkPayload().nets,pcb_parts:typeof pcbPayload==='function'?pcbPayload().parts:undefined});
 async function aiSend(text){if(AI.busy)return;AI.chat.push({role:'user',content:text});AI.busy=true;if(tab!=='ai'){tab='ai';$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t==='ai'))}side();
   try{if(AI.status!=='online')await aiCheck();if(AI.status!=='online')throw new Error('AI server not connected');
     /* tell the model what each earlier reply really changed, so it never copies a bare "Done!" without calling the tools */
@@ -155,6 +155,7 @@ function applyActions(acts){const did=[];let code=null;
   const putCode=()=>{if(code==null)return;$('#code').value=code;state.code=code;gutter()};
   for(const a of acts)if(a.type==='specs'&&a.part_type){CK.specs[a.part_type]=a.spec;did.push(`saved specs for ${a.part_type} (unverified)`)}
   for(const a of acts)if(a.type==='module'&&a.module&&/^custom-[\w-]+$/.test(a.module.type||'')){const d={...a.module,custom:1};LIB[d.type]=d;saveLib();state.mods={...(state.mods||{}),[d.type]:d};regMod(d);did.push(`created module “${d.name}”`)}
+  for(const a of acts)if(a.type==='pcb'&&a.pcb_svg){setTimeout(()=>pcbShow(a),0);did.push('generated a PCB layout (opened in the PCB window)')}
   if(did.length)buildLib();
   const dg=acts.filter(a=>a.type==='diagram').pop();
   if(dg){const ok=(dg.parts||[]).filter(p=>REG[p.type]&&/^[A-Za-z][\w-]*$/.test(p.id||''));

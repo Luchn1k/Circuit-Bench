@@ -58,3 +58,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# PCB generator test output & downloaded Freerouting JAR
+pcb/out/
+pcb/tools/*.jar

@@ -130,6 +130,21 @@ Each part type has a JSON document. Example (`specs_seed.json` has 60+ more):
 - In the designer: select a part → **Datasheet specs** → Edit / Mark verified / Redo with AI / Reset.
   For parts with no specs, **Draft with AI** makes the agent read the datasheet and save a draft.
 
+## PCB layout
+
+The **PCB** button (top bar) and the agent's `generate_pcb` tool turn the circuit into a placed, autorouted board
+(tscircuit, run by `pcb/render.mjs`): resistors, capacitors, LEDs, diodes, transistors and ICs get real footprints,
+modules and boards get pin-header footprints. The window shows the PCB and schematic and downloads SVG plus
+KiCad `.kicad_pcb`, `.kicad_sch` and `.kicad_pro`. One-time setup: install Node.js, then `cd pcb && npm install`.
+`POST /api/pcb` takes the same body as `/api/check` and returns `{ok, pcb_svg, schematic_svg, kicad, stats, errors}`.
+Try it without the server: `cd pcb && node test.mjs sample-blink.json` (writes `pcb/out/`; a second argument is an options JSON file).
+
+PCB window controls: **trace width** and **power/GND width** (mm), **part outlines** and **labels** on/off (then
+**Regenerate**). Exports follow those settings: SVG, **PNG at a size you choose** (width × height, keep ratio, presets up
+to 8192 px), **KiCad project** (.zip with `.kicad_pcb/.kicad_sch/.kicad_pro`), **Gerber + drill** (.zip), BOM CSV and
+circuit JSON (tscircuit's native format). `options` in the request: `{trace_width, power_width, outlines, labels}`;
+the agent's `generate_pcb` tool takes the same settings ("thicker power traces, no outlines").
+
 ## API
 
 - `GET /api/health` → `{ok, model, configured, missing, vision, tools, specs, check}`
@@ -176,3 +191,9 @@ and your custom modules are available to the agent without changing any Python.
 - Playwright MCP downloads on first run (`npx`), so the first start takes a little longer. If your Chrome
   is somewhere unusual, add `--executable-path /path/to/chrome` to `PLAYWRIGHT_MCP_ARGS`.
 - Page snapshots from Playwright are saved in `.playwright-mcp/` in the folder you start the server from.
+
+## One-time setup
+
+Windows: `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1` (add `-InstallTools` to install Python and Node.js with winget).
+Linux/macOS: `bash scripts/setup.sh` (add `--install-tools` to install them with your package manager).
+Both create `.venv`, install the Python packages and `pcb/` packages, create `.env` from the example, and optionally install arduino-cli (`-SkipArduino` / `--skip-arduino` to skip).

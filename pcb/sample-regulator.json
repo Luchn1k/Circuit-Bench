@@ -1,0 +1,16 @@
+{
+  "name": "5V regulator",
+  "parts": [
+    {"id": "V1", "type": "dcsrc", "attrs": {"value": "9V"}, "pins": ["+", "-"]},
+    {"id": "U1", "type": "reg", "attrs": {"value": "LM7805"}, "pins": ["IN", "GND", "OUT"]},
+    {"id": "C1", "type": "cap", "attrs": {"value": "330nF"}, "pins": ["1", "2"]},
+    {"id": "C2", "type": "cap", "attrs": {"value": "100nF"}, "pins": ["1", "2"]},
+    {"id": "GND1", "type": "gnd", "attrs": {}, "pins": ["GND"]},
+    {"id": "PWR1", "type": "vcc", "attrs": {"value": "+5V"}, "pins": ["V"]}
+  ],
+  "nets": [
+    {"name": "N1", "keys": ["V1:+", "U1:IN", "C1:1"]},
+    {"name": "N2", "keys": ["U1:OUT", "C2:1", "PWR1:V"]},
+    {"name": "GND", "keys": ["V1:-", "C1:2", "U1:GND", "C2:2", "GND1:GND"]}
+  ]
+}
